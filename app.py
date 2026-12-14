@@ -9,13 +9,15 @@ def gui_xe(bien_so, loai, gio_vao):
         return False
     if loai not in GIA_CO_BAN:
         return False
+    for xe in bai_xe:
+        if xe["bien_so"] == bien_so:
+            return False
     bai_xe.append({
         "bien_so": bien_so,
         "loai": loai,
         "gio_vao": gio_vao
     })
     return True
-
 
 def xem_bai_xe():
     pass
@@ -27,3 +29,5 @@ def lay_xe(bien_so, gio_ra):
 
 if __name__ == "__main__":
     print("Quản lý nhà gửi xe")
+    print("Gửi xe 1:", gui_xe("75A-12345", "xe_may", 8))
+    print("Gửi xe trùng biển:", gui_xe("75A-12345", "xe_may", 9))
