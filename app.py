@@ -29,7 +29,17 @@ def xem_bai_xe():
 
 
 def lay_xe(bien_so, gio_ra):
-    pass
+    for xe in bai_xe:
+        if xe["bien_so"] == bien_so:
+            if gio_ra < xe["gio_vao"]:
+                return -1
+            so_gio = gio_ra - xe["gio_vao"]
+            phi = GIA_CO_BAN[xe["loai"]]
+            if so_gio > 2:
+                phi += (so_gio - 2) * PHI_MOI_GIO
+            bai_xe.remove(xe)
+            return phi
+    return -1
 
 
 if __name__ == "__main__":
@@ -37,3 +47,5 @@ if __name__ == "__main__":
     print("Gửi xe 1:", gui_xe("75A-12345", "xe_may", 8))
     print("Gửi xe trùng biển:", gui_xe("75A-12345", "xe_may", 9))
     print("Số chỗ còn trống:", xem_bai_xe())
+    print("Phí lấy xe (12h):", lay_xe("75A-12345", 12))
+    print("Số chỗ trống sau khi lấy xe:", xem_bai_xe())
